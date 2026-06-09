@@ -13,7 +13,6 @@ component "Elbow" as E1 <<sscad:elbow>> {
 component "Tee" as T1 <<sscad:tee>> {
   portin "A" as T1_in
   portout "B" as T1_b
-  portout "C" as T1_c
 }
 component "Pump" as P1 <<sscad:pump>> {
   portin "drive" as P1_in

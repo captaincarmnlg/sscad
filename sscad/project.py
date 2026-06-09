@@ -4,12 +4,6 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import List, Optional
 
-try:
-    import tomllib
-except ModuleNotFoundError:
-    import tomli as tomllib  # type: ignore
-
-
 @dataclass
 class ProjectConfig:
     root: Path
@@ -19,6 +13,27 @@ class ProjectConfig:
     models_dir: Path = field(default_factory=Path)
     build_dir: Path = field(default_factory=Path)
     schema_version: int = 1
+
+
+def _parse_sscad_toml(path: Path) -> dict:
+    section = None
+    result: dict = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            section = line[1:-1]
+            continue
+        if "=" in line:
+            key, _, val = line.partition("=")
+            key, val = key.strip(), val.strip().strip('"')
+            if section == "sscad":
+                if val.startswith("[") and val.endswith("]"):
+                    result[key] = [v.strip().strip('"') for v in val[1:-1].split(",") if v.strip()]
+                else:
+                    result[key] = val
+    return result
 
 
 def find_project_root(start: Optional[Path] = None) -> Path:
@@ -41,8 +56,7 @@ def load_project(root: Optional[Path] = None) -> ProjectConfig:
         "schema_version": 1,
     }
     if toml_path.exists():
-        data = tomllib.loads(toml_path.read_text(encoding="utf-8"))
-        cfg = {**defaults, **data.get("sscad", data)}
+        cfg = {**defaults, **_parse_sscad_toml(toml_path)}
     else:
         cfg = defaults
     catalog = cfg.get("catalog", ["catalog"])
@@ -59,9 +73,10 @@ def load_project(root: Optional[Path] = None) -> ProjectConfig:
     )
 
 
-def default_catalog(root: Optional[Path] = None):
+def default_catalog(start: Optional[Path] = None):
     from sscad.catalog.loader import CatalogRegistry
 
+    root = find_project_root(start) if start else find_project_root()
     project = load_project(root)
     registry = CatalogRegistry()
     for cat_dir in project.catalog_dirs:

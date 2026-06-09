@@ -1,0 +1,7 @@
+[sscad]
+schema_version = 1
+schematic = "examples/motor_pump.puml"
+catalog = ["catalog"]
+parts = "parts"
+models = "models"
+build = "build"

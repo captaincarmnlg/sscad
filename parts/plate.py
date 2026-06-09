@@ -28,5 +28,4 @@ class PlateBuilder(PartBuilder):
         part.geometry = body
         part.register_nodes([mount_a(), mount_b(), mount_c()])
         part.expose(["mount_A", "mount_B", "mount_C", "mount_D"])
-        self._apply_catalog_defaults(part)
         return part

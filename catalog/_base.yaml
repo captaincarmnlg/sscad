@@ -32,6 +32,7 @@ types:
         direction: in
         accepts: [M6, M8]
         behavior: receives_penetration
+        snap_code: M6
 
   plate:
     extends: mountable
@@ -45,6 +46,7 @@ types:
         inherits: mount
       mount_D:
         inherits: mount
+        dynamic_penetration: true
 
   motor:
     extends: connectable

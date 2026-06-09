@@ -1,5 +1,5 @@
 import unittest
-from .model_data import Node, Part, Axis, Vector, Rotation
+from sscad.core.model_data import Node, Part, Axis, Vector, Rotation
 
 
 class TestVector(unittest.TestCase):

@@ -14,7 +14,7 @@ PORT_IN_RE = re.compile(r'portin\s+"([^"]+)"\s+as\s+(\w+)', re.IGNORECASE)
 PORT_OUT_RE = re.compile(r'portout\s+"([^"]+)"\s+as\s+(\w+)', re.IGNORECASE)
 PORT_BI_RE = re.compile(r'port\s+"([^"]+)"\s+as\s+(\w+)', re.IGNORECASE)
 CONNECTION_RE = re.compile(
-    r"(\w+)\s*[-.]+>?+\s*(\w+)\s*:\s*(.+)",
+    r"(\w+)\s*-+>+\s*(\w+)\s*:\s*(.+)",
     re.IGNORECASE,
 )
 HEADER_VERSION_RE = re.compile(r"SSCAD_META\s+version=(\d+)", re.IGNORECASE)
@@ -77,10 +77,14 @@ def parse_schematic_text(text: str) -> SchematicGraph:
 
     for raw_line in lines:
         line = raw_line.strip()
-        if not line or line.startswith("'"):
+        if not line:
+            continue
+        meta_line = line.lstrip("'").strip()
+        if line.startswith("'") and "SSCAD_META" not in meta_line:
             continue
 
-        if "SSCAD_META" in line or "SSCAD_Header" in line:
+        if "SSCAD_META" in meta_line or "SSCAD_Header" in meta_line:
+            line = meta_line
             vm = HEADER_VERSION_RE.search(line)
             if vm:
                 graph.version = int(vm.group(1))
@@ -100,10 +104,11 @@ def parse_schematic_text(text: str) -> SchematicGraph:
 
         if in_component_block and current_component:
             if "}" in line:
-                brace_depth += line.count("}") - line.count("{")
+                brace_depth += line.count("{") - line.count("}")
                 if brace_depth <= 0:
                     in_component_block = False
                     current_component = None
+                    brace_depth = 0
                 continue
             for port_re, direction in (
                 (PORT_IN_RE, "in"),
