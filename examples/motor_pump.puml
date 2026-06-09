@@ -1,0 +1,23 @@
+@startuml motor_pump
+!include sscad/plantuml/SSCAD.puml
+
+' SSCAD_META version=1 project=motor_pump
+
+component "Motor" as M <<sscad:motor>> {
+  portout "shaft" as M_shaft
+}
+component "Coupling" as C <<sscad:coupling>> {
+  portin "input" as C_in
+  portout "output" as C_out
+}
+component "Pump" as P <<sscad:pump>> {
+  portin "drive" as P_drive
+}
+
+M_shaft --> C_in : <<net:MECH_SHAFT>> <<sim:joint=revolute>>
+C_out --> P_drive : <<net:MECH_SHAFT>>
+
+note right of M
+  builder:parts/motor.py
+end note
+@enduml

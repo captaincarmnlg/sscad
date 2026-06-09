@@ -1,0 +1,15 @@
+sscad_meta_version: 1
+type: elbow
+ports:
+  A:
+    direction: in
+    axis: [1, 0, 0]
+    snap_code: DN25
+  B:
+    direction: out
+    axis: [0, 1, 0]
+    snap_code: DN25
+pipe:
+  dn: 25
+  material: PVC
+builder: parts/elbow.py

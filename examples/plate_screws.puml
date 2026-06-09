@@ -1,0 +1,29 @@
+@startuml plate_screws
+!include sscad/plantuml/SSCAD.puml
+
+' SSCAD_META version=1 project=plate_screws
+
+component "Plate" as D <<sscad:plate>> {
+  portin "mount_A" as D_a
+  portin "mount_B" as D_b
+  portin "mount_C" as D_c
+  portin "mount_D" as D_d
+}
+component "Screw" as S1 <<sscad:screw_m6>> {
+  portout "tip" as S1_tip
+}
+component "Screw" as S2 <<sscad:screw_m6>> {
+  portout "tip" as S2_tip
+}
+component "Screw" as S3 <<sscad:screw_m6>> {
+  portout "tip" as S3_tip
+}
+component "Screw" as S4 <<sscad:screw_m6>> {
+  portout "tip" as S4_tip
+}
+
+S1_tip --> D_a : <<net:M6_FASTENER>>
+S2_tip --> D_b : <<net:M6_FASTENER>>
+S3_tip --> D_c : <<net:M6_FASTENER>>
+S4_tip --> D_d : <<net:M6_FASTENER>>
+@enduml

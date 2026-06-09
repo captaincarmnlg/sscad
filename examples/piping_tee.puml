@@ -1,0 +1,30 @@
+@startuml piping_tee
+!include sscad/plantuml/SSCAD.puml
+
+' SSCAD_META version=1 project=piping_tee
+
+component "Valve" as V1 <<sscad:valve>> {
+  portout "B" as V1_out
+}
+component "Elbow" as E1 <<sscad:elbow>> {
+  portin "A" as E1_in
+  portout "B" as E1_out
+}
+component "Tee" as T1 <<sscad:tee>> {
+  portin "A" as T1_in
+  portout "B" as T1_b
+  portout "C" as T1_c
+}
+component "Pump" as P1 <<sscad:pump>> {
+  portin "drive" as P1_in
+}
+
+V1_out --> E1_in : <<net:DN25_WATER>>
+E1_out --> T1_in : <<net:DN25_WATER>>
+T1_b --> P1_in : <<net:DN25_WATER>>
+
+note right of V1
+  pipe:dn=25
+  fluid=water
+end note
+@enduml

@@ -1,0 +1,125 @@
+sscad_meta_version: 1
+types:
+  connectable:
+    abstract: true
+    erc:
+      require_schematic_port: true
+
+  fastener:
+    extends: connectable
+    snap:
+      behavior: penetrates
+      default_codes: [METRIC_THREAD]
+    mate:
+      consumes_one_target: true
+    ports:
+      tip:
+        direction: out
+        behavior: penetrates
+
+  screw_m6:
+    extends: fastener
+    snap:
+      default_codes: [M6]
+    builder: parts/screw_m6.py
+
+  mountable:
+    extends: connectable
+    snap:
+      behavior: receives_penetration
+    ports:
+      mount:
+        direction: in
+        accepts: [M6, M8]
+        behavior: receives_penetration
+
+  plate:
+    extends: mountable
+    builder: parts/plate.py
+    ports:
+      mount_A:
+        inherits: mount
+      mount_B:
+        inherits: mount
+      mount_C:
+        inherits: mount
+      mount_D:
+        inherits: mount
+
+  motor:
+    extends: connectable
+    builder: parts/motor.py
+    ports:
+      shaft:
+        direction: out
+        behavior: connects
+    sim:
+      joint: none
+
+  coupling:
+    extends: connectable
+    builder: parts/coupling.py
+    ports:
+      input:
+        direction: in
+      output:
+        direction: out
+
+  pump:
+    extends: connectable
+    builder: parts/pump.py
+    ports:
+      drive:
+        direction: in
+
+  pipe:
+    extends: connectable
+    ports:
+      A:
+        direction: bidirectional
+        snap_code: DN25
+      B:
+        direction: bidirectional
+        snap_code: DN25
+    pipe:
+      dn: 25
+
+  elbow:
+    extends: connectable
+    builder: parts/elbow.py
+    ports:
+      A:
+        direction: in
+        snap_code: DN25
+      B:
+        direction: out
+        snap_code: DN25
+    pipe:
+      dn: 25
+
+  tee:
+    extends: connectable
+    ports:
+      A:
+        direction: bidirectional
+        snap_code: DN25
+      B:
+        direction: bidirectional
+        snap_code: DN25
+      C:
+        direction: bidirectional
+        snap_code: DN25
+    pipe:
+      dn: 25
+
+  valve:
+    extends: connectable
+    ports:
+      A:
+        direction: in
+        snap_code: DN25
+      B:
+        direction: out
+        snap_code: DN25
+    pipe:
+      dn: 25

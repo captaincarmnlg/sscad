@@ -1,0 +1,40 @@
+' SSCAD PlantUML standard library
+' Include: !include sscad/plantuml/SSCAD.puml
+
+!ifndef SSCAD_PUML
+!define SSCAD_PUML
+
+skinparam component {
+  BackgroundColor<<sscad>> LightYellow
+  BorderColor<<sscad>> DarkOrange
+}
+
+!procedure SSCAD_Header($version, $project)
+  ' SSCAD_META version=$version project=$project
+!endprocedure
+
+!procedure SSCAD_Component($label, $alias, $type)
+  component "$label" as $alias <<sscad:$type>>
+!endprocedure
+
+!procedure SSCAD_PortIn($name, $alias)
+  portin "$name" as $alias
+!endprocedure
+
+!procedure SSCAD_PortOut($name, $alias)
+  portout "$name" as $alias
+!endprocedure
+
+!procedure SSCAD_Connect($from, $to, $net)
+  $from - $to : <<net:$net>>
+!endprocedure
+
+!procedure SSCAD_Package($label, $alias)
+  package "$label" as $alias {
+!endprocedure
+
+!procedure SSCAD_EndPackage()
+  }
+!endprocedure
+
+!endif

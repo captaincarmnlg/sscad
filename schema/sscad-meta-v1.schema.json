@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sscad.dev/schema/sscad-meta-v1.schema.json",
+  "title": "SSCAD Metadata v1",
+  "type": "object",
+  "required": ["sscad_meta_version"],
+  "properties": {
+    "sscad_meta_version": { "type": "integer", "const": 1 },
+    "type": { "type": "string" },
+    "extends": { "type": "string" },
+    "abstract": { "type": "boolean" },
+    "builder": { "type": "string" },
+    "ports": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "direction": { "enum": ["in", "out", "bidirectional"] },
+          "axis": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+          "snap_code": { "type": "string" },
+          "accepts": { "type": "array", "items": { "type": "string" } },
+          "inherits": { "type": "string" },
+          "behavior": { "type": "string" }
+        }
+      }
+    },
+    "snap": { "type": "object" },
+    "mate": { "type": "object" },
+    "erc": { "type": "object" },
+    "pipe": { "type": "object" },
+    "sim": { "type": "object" }
+  }
+}
